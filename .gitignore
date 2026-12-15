@@ -1,0 +1,5 @@
+/.iidx-live/
+*.sqlite
+*.sqlite-journal
+*.sqlite-shm
+*.sqlite-wal

@@ -1,0 +1,72 @@
+/* Defaults for every browser source. Saved settings and URL parameters override these. */
+:root {
+    color-scheme: light;
+    --overlay-font: system-ui, "Yu Gothic", "Meiryo", sans-serif;
+    --overlay-size: 40px;
+    --overlay-color: #fff;
+    --overlay-weight: 750;
+    --overlay-align: left;
+    --overlay-pack: flex-start;
+    --overlay-stroke: 0px;
+    --overlay-stroke-color: #000;
+    --overlay-shadow: 0 2px 6px #000;
+    --overlay-gap: 12px;
+    --overlay-fade: 180ms;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+}
+
+[hidden] { display: none !important; }
+
+#overlay {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--overlay-gap);
+    color: var(--overlay-color);
+    font: var(--overlay-weight) var(--overlay-size)/1.25 var(--overlay-font);
+    text-align: var(--overlay-align);
+    text-shadow: var(--overlay-shadow);
+    overflow-wrap: anywhere;
+}
+
+.overlay-names {
+    display: flex;
+    flex-direction: column;
+    gap: var(--overlay-gap);
+}
+
+.overlay-name {
+    min-width: 0;
+    -webkit-text-stroke: var(--overlay-stroke) var(--overlay-stroke-color);
+    paint-order: stroke fill;
+}
+
+#overlay[data-layout="row"] [data-section="waiting"] .overlay-names {
+    flex-direction: row;
+    justify-content: var(--overlay-pack);
+    gap: 0;
+}
+
+#overlay[data-layout="row"] [data-section="waiting"] .overlay-name {
+    flex: none;
+    white-space: nowrap;
+}
+
+#overlay[data-layout="row"] [data-section="waiting"] .overlay-name + .overlay-name::before {
+    content: " / ";
+    white-space: pre;
+    margin-inline: calc(var(--overlay-gap) / 2);
+}
+
+.overlay-label {
+    margin: 0;
+    font-size: .43em;
+    letter-spacing: .08em;
+    font-weight: 700;
+}
+
