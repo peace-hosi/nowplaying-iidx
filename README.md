@@ -1,6 +1,6 @@
 # IIDX LIVE CONTROL
 
-![Demo](docs/images/demo.mp4)
+https://github.com/user-attachments/assets/407a1959-bec3-4aa6-9fa7-51fc04ff3a98
 
 ゲームセンターで交代しながら IIDX を配信するときに使う、プレイヤー管理画面と OBS ブラウザソースです。管理画面の配置を変更すると、OBS と別の管理端末に自動で反映されます。
 
