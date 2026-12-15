@@ -220,6 +220,7 @@ try {
                 <p class="muted">チェックを外して保存すると退出し、プレイ中なら空席になります。</p>
                 <p id="edit-status" class="notice" role="status" hidden></p>
                 <div class="actions">
+                    <button type="button" class="danger" id="delete-player">完全削除</button>
                     <button type="button" id="cancel-edit">キャンセル</button>
                     <button class="primary" id="save-edit">保存</button>
                 </div>

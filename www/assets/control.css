@@ -96,11 +96,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 input, select { padding: 8px 10px; background: var(--page); }
 input::placeholder { color: var(--muted); opacity: .8; }
 .primary { background: var(--accent); border-color: var(--accent); color: #0a2526; }
+.danger { color: #ffb6c1; background: #3c202f; border-color: #7c3e53; }
 .quiet-button { background: transparent; color: var(--muted); font-size: .82rem; padding-inline: 8px; }
 
 @media (hover: hover) {
     button:not(:disabled):hover { border-color: var(--accent); }
     .primary:not(:disabled):hover { background: #c2f7f1; }
+    .danger:not(:disabled):hover { border-color: var(--red); }
 }
 
 .connection {

@@ -95,7 +95,7 @@
     function updateControls() {
         if (!state) return;
         const locked = busy || expired;
-        for (const node of all('[data-mode], [data-action], [data-target], [data-player], [data-edit], #add-player input, #add-player button, #settings-form input, #settings-form select, #settings-form button, #save-edit')) {
+        for (const node of all('[data-mode], [data-action], [data-target], [data-player], [data-edit], #add-player input, #add-player button, #settings-form input, #settings-form select, #settings-form button, #save-edit, #delete-player')) {
             node.disabled = locked;
         }
 
@@ -279,17 +279,32 @@
         editDialog.showModal();
     }
 
+    function editorIsCurrent() {
+        const current = player(editing?.id);
+        if (!current || current.name !== editing.name || current.active !== editing.active) {
+            message(editStatus, '別の端末で変更されました。編集を開き直してください。');
+            return false;
+        }
+        return true;
+    }
+
     find('#cancel-edit').addEventListener('click', () => editDialog.close());
     editForm.addEventListener('submit', async (event) => {
         event.preventDefault();
-        const current = player(editing.id);
-        if (!current || current.name !== editing.name || current.active !== editing.active) {
-            message(editStatus, '別の端末で変更されました。編集を開き直してください。');
-            return;
-        }
+        if (!editorIsCurrent()) return;
         const name = find('#edit-name').value;
         const active = find('#edit-active').checked;
         if (await write('edit', { id: editing.id, name, active }, editStatus)) editDialog.close();
+    });
+
+    find('#delete-player').addEventListener('click', async () => {
+        if (!editorIsCurrent()) return;
+        const { id, name } = editing;
+        if (!window.confirm('「' + name + '」の登録を削除しますか？\n削除が最後の操作であれば、UNDOで取り消せます。')) return;
+        if (await write('delete', { id }, editStatus)) {
+            editDialog.close();
+            find('#roster summary').focus();
+        }
     });
 
     settingsForm.addEventListener('input', () => {

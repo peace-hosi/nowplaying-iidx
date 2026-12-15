@@ -194,6 +194,11 @@ function applyAction(array $state, array $input, int &$nextId): array
                 clearPlayer($state['slots'], $id);
             }
             break;
+        case 'delete':
+            $id = playerId($state, $input['id'] ?? null);
+            clearPlayer($state['slots'], $id);
+            unset($state['players'][$id]);
+            break;
         case 'assign':
             $id = playerId($state, $input['id'] ?? null, true);
             $target = $input['target'] ?? null;

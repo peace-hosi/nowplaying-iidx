@@ -178,9 +178,21 @@ try {
     expect($state['slots']['dp'] === null && count($state['waiting']) === 3, 'Exiting must clear the DP seat and remove its waiting entry');
     $change(['action' => 'undo']);
     expect($state['slots']['dp'] === $two && $state['players'][1]['active'], 'Undo should restore participation and the DP seat');
+    $change(['action' => 'delete', 'id' => $two]);
+    expect(array_column($state['players'], 'id') === [$one, $three, $four], 'Deleting must remove the player from the roster');
+    expect($public->state()['slots']['dp'] === null, 'Deleting an assigned player must clear their seat for OBS');
+    $change(['action' => 'delete', 'id' => $two], 422);
+    $change(['action' => 'undo']);
+    expect($state['slots']['dp'] === $two && $state['players'][1]['active'], 'Undo must restore the deleted player and seat');
     $change(['action' => 'edit', 'id' => $one, 'name' => 'あかり', 'active' => false]);
     $change(['action' => 'edit', 'id' => $one, 'name' => 'あかり', 'active' => true]);
     expect(in_array($one, array_column($state['waiting'], 'id'), true), 'Rejoining should return a registered player to waiting');
+    $change(['action' => 'delete', 'id' => $three]);
+    expect($public->state()['waiting'] === ['あかり', 'DJ 4'], 'Deleting a waiting player must remove their OBS name');
+    $change(['action' => 'undo']);
+    $change(['action' => 'edit', 'id' => $four, 'name' => 'DJ 4', 'active' => false]);
+    $change(['action' => 'delete', 'id' => $four]);
+    expect(array_column($state['players'], 'id') === [$one, $two, $three], 'An inactive player must also be deletable');
     $change(['action' => 'settings', 'settings' => ['size' => '48', 'layout' => 'row', 'color' => '#ffee00']]);
     $change(['action' => 'settings', 'settings' => ['size' => '9999']], 422);
     expect($public->state()['settings']['size'] === '48', 'Settings must persist and out-of-range values must be rejected');
@@ -195,8 +207,8 @@ try {
     $change(['action' => 'undo']);
     expect($state['settings'] === [] && $state['slots']['dp'] === $two, 'Undo should work after restart');
     $change(['action' => 'mode', 'mode' => 'sp']);
-    expect(count($state['waiting']) === 4 && $state['slots']['dp'] === null, 'Returning to SP should clear DP');
-    echo "PASS: setup, authentication, CSRF, two clients, SP/DP, waiting, edit, settings, overlays, restart and UNDO\n";
+    expect(count($state['waiting']) === 3 && $state['slots']['dp'] === null, 'Returning to SP should clear DP');
+    echo "PASS: setup, authentication, CSRF, two clients, SP/DP, waiting, edit, delete, settings, overlays, restart and UNDO\n";
 } catch (Throwable $error) {
     fwrite(STDERR, $error->getMessage() . "\n");
     if (is_file($dir . '/server.log')) {
